@@ -55,6 +55,7 @@ step,metric,value
 6 cast,movies without actors,5799
 6 cast,distinct actors/actresses,257752
 6 cast,person IDs not found in name.basics,2
+6 cast,movies with 10 actors (IMDb maximum),63842
 6 cast,movies checked (with cast),71531
 6 cast,"duplicate groups (same title, year, cast)",0
 6 cast,movies in duplicate groups,0
@@ -74,5 +75,6 @@ step,metric,value
 7 ratings,movies kept without any rating,2892
 7 ratings,movies with >=10 ratings,29155
 7 ratings,movies with >=100 ratings,11777
+7 ratings,median ratings per movie,5
 8 final movies,movies,77330
 8 final movies,movies.parquet size (MB),20.3
