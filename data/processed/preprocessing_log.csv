@@ -71,7 +71,8 @@ step,metric,value
 7 ratings,users lost (all their movies removed),1
 7 ratings,movies with >=1 rating,74438
 7 ratings,movies in movie table without any rating,2892
-7 ratings,ratings.parquet size (MB),156.4
+7 ratings,"ratings parquet size, all parts (MB)",156.7
+7 ratings,largest ratings part (MB),39.3
 7 ratings,movies kept without any rating,2892
 7 ratings,movies with >=10 ratings,29155
 7 ratings,movies with >=100 ratings,11777

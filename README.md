@@ -9,7 +9,7 @@ system built on the MovieLens ml-32m ratings and IMDb metadata.
 ├── MovieRecommender.ipynb   # all the code, run top to bottom
 ├── environment.yml          # conda environment with pinned package versions
 ├── data/
-│   ├── processed/           # final clean tables used for modelling (see Data dictionary)
+│   ├── processed/           # final clean tables used for modelling, included in git (see Data dictionary)
 │   └── interim/             # checkpoints created by the notebook (not in git)
 └── README.md
 ```
@@ -19,14 +19,21 @@ system built on the MovieLens ml-32m ratings and IMDb metadata.
 
 ## How to run
 
-1. **Create the environment** (recommended, so you get the same package versions):
+**Quick run (no download needed).** The clean data is included in `data/processed/`:
+1. Clone the repository and create the environment (recommended, so you get the same package versions):
    ```bash
    conda env create -f environment.yml
    conda activate movie-recommender
    ```
-   Then open `MovieRecommender.ipynb` in Jupyter and select the kernel *Python (movie-recommender)*.
-   Note: the environment uses pandas 3; the Parquet files are best read with the same environment.
-2. **Download the raw data** (not included in the repository):
+2. Open `MovieRecommender.ipynb` in Jupyter, select the kernel *Python (movie-recommender)* and run all cells.
+
+With `RUN_DATA_PREPARATION = False` (the default, first code cell) the data-preparation cells are skipped and the
+clean tables are loaded from `data/processed/`. Note: the environment uses pandas 3; the Parquet files are best
+read with the same environment.
+
+**Full run: rebuild the clean data from the raw files** (optional, about 8 GB of downloads):
+1. Create the environment as above.
+2. **Download the raw data** (not included in the repository: the files are far above GitHub's 100 MB limit):
    - MovieLens ml-32m: <https://grouplens.org/datasets/movielens/32m/> → unzip to get the folder `ml-32m/`.
    - IMDb non-commercial datasets: <https://datasets.imdbws.com/> → download `title.basics.tsv.gz`,
      `title.ratings.tsv.gz`, `title.crew.tsv.gz`, `name.basics.tsv.gz` and `title.principals.tsv.gz`,
@@ -41,7 +48,8 @@ system built on the MovieLens ml-32m ratings and IMDb metadata.
    ├── name.basics.tsv
    └── title.principals.tsv
    ```
-4. Run all cells (*Run → Run All Cells*).
+4. Set `RUN_DATA_PREPARATION = True` and run all cells. This overwrites the files in `data/processed/`.
+   IMDb updates its files daily, so a new download gives slightly different counts than ours (2026-10-12).
 
 The raw files are large (up to 4.5 GB), so the notebook reads only the needed columns with compact
 types and uses DuckDB for the biggest files. It was developed on a laptop with 8 GB of RAM; the whole
@@ -60,6 +68,10 @@ ACM Transactions on Interactive Intelligent Systems (TiiS) 5, 4: 19:1–19:19. <
 
 IMDb data: <https://developer.imdb.com/non-commercial-datasets/> (consulted 12/10/2026)
 
+The clean tables in `data/processed/` are transformations of these datasets and are distributed under the same
+conditions: the MovieLens data under the MovieLens usage licence (research use only, no commercial use, citation
+required), the IMDb data for personal and non-commercial use only.
+
 ## Data dictionary
 
 The data preparation produces three files in `data/processed/`:
@@ -67,18 +79,18 @@ The data preparation produces three files in `data/processed/`:
 | File | Content | Size | In git |
 |---|---|---|---|
 | `movies.parquet` | one row per movie (77,330 rows) | 20 MB | yes |
-| `ratings.parquet` | one row per (user, movie) rating (31,688,601 rows) | 156 MB | no: above GitHub's 100 MB limit; recreate it by running the notebook |
+| `ratings/` (4 files `part-0.parquet` … `part-3.parquet`) | one row per (user, movie) rating (31,688,601 rows), split into 4 files of about 39 MB because GitHub refuses files above 100 MB; each user is entirely in one file | 157 MB | yes |
 | `preprocessing_log.csv` | row counts of every preparation step (rows in/out, matches, missing values) | 3 KB | yes |
 
 **How to load them**
 ```python
 import pandas as pd
 movies = pd.read_parquet("data/processed/movies.parquet")
-ratings = pd.read_parquet("data/processed/ratings.parquet")   # about 0.6 GB in memory
+ratings = pd.read_parquet("data/processed/ratings")   # reads the 4 parts as one table, about 0.6 GB in memory
 ```
 List columns (e.g. `genres`, `cast`) come back as NumPy arrays; use `movies["genres"].map(list)` for Python lists.
 To read only part of the ratings without loading everything, use DuckDB, e.g.
-`duckdb.sql("SELECT * FROM 'data/processed/ratings.parquet' WHERE userId <= 10000").df()`.
+`duckdb.sql("SELECT * FROM 'data/processed/ratings/*.parquet' WHERE userId <= 10000").df()`.
 
 ### `movies.parquet`
 
@@ -88,7 +100,7 @@ All list columns are in IMDb order (for `cast`: billing order). Name and ID list
 
 | Column | Type | Meaning | Source | Missing |
 |---|---|---|---|---|
-| `movieId` | int32 | MovieLens movie ID (key, joins with `ratings.parquet`) | MovieLens `movies.csv` | none |
+| `movieId` | int32 | MovieLens movie ID (key, joins with the ratings) | MovieLens `movies.csv` | none |
 | `imdbId` | string | IMDb ID, `tt` + 7 or 8 digits (e.g. `tt0114709`) | MovieLens `links.csv`, formatted; 65 IDs corrected by title + year matching | none |
 | `tmdbId` | Int32 | The Movie Database ID | MovieLens `links.csv` | 82 |
 | `title` | string | Movie title as on IMDb (`primaryTitle`); sometimes in the original language | IMDb `title.basics` | none |
@@ -103,12 +115,12 @@ All list columns are in IMDb order (for `cast`: billing order). Name and ID list
 | `cast` / `cast_ids` | list of strings | Main actors and actresses (at most 10), in billing order / IMDb person IDs | IMDb `title.principals` + `name.basics` | 5,799 empty (97% documentaries) |
 | `imdb_rating` | float32 | IMDb average user rating (1–10) | IMDb `title.ratings` | 77 |
 | `imdb_votes` | Int32 | Number of IMDb votes behind `imdb_rating` | IMDb `title.ratings` | 77 |
-| `ml_num_ratings` | int32 | Number of MovieLens ratings in `ratings.parquet` (0 = never rated) | computed from `ratings.parquet` | none |
-| `ml_mean_rating` | float32 | Mean MovieLens rating (0.5–5) | computed from `ratings.parquet` | 2,892 (movies with no rating) |
+| `ml_num_ratings` | int32 | Number of MovieLens ratings in `ratings/` (0 = never rated) | computed from `ratings/` | none |
+| `ml_mean_rating` | float32 | Mean MovieLens rating (0.5–5) | computed from `ratings/` | 2,892 (movies with no rating) |
 
 A handful of person IDs (5) have no name in `name.basics`; their name is missing inside the names list.
 
-### `ratings.parquet`
+### `ratings/`
 
 Sorted by `userId`, then `movieId`. Exactly one rating per (user, movie).
 
