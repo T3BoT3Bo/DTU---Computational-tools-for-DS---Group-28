@@ -9,7 +9,7 @@ system built on the MovieLens ml-32m ratings and IMDb metadata.
 ├── MovieRecommender.ipynb   # all the code, run top to bottom
 ├── environment.yml          # conda environment with pinned package versions
 ├── data/
-│   ├── processed/           # final clean tables (Parquet) used for modelling
+│   ├── processed/           # final clean tables used for modelling (see Data dictionary)
 │   └── interim/             # checkpoints created by the notebook (not in git)
 └── README.md
 ```
@@ -29,7 +29,7 @@ system built on the MovieLens ml-32m ratings and IMDb metadata.
 2. **Download the raw data** (not included in the repository):
    - MovieLens ml-32m: <https://grouplens.org/datasets/movielens/32m/> → unzip to get the folder `ml-32m/`.
    - IMDb non-commercial datasets: <https://datasets.imdbws.com/> → download `title.basics.tsv.gz`,
-     `title.ratings.tsv.gz`, `title.crew.tsv.gz`, `name.basics.tsv.gz` (optionally `title.principals.tsv.gz`)
+     `title.ratings.tsv.gz`, `title.crew.tsv.gz`, `name.basics.tsv.gz` and `title.principals.tsv.gz`,
      and decompress them to `.tsv`.
 3. **Put the raw files in one folder**, then set `DATA_DIR` in the first code cell of the notebook to that folder:
    ```
@@ -39,12 +39,13 @@ system built on the MovieLens ml-32m ratings and IMDb metadata.
    ├── title.ratings.tsv
    ├── title.crew.tsv
    ├── name.basics.tsv
-   └── title.principals.tsv  
+   └── title.principals.tsv
    ```
 4. Run all cells (*Run → Run All Cells*).
 
 The raw files are large (up to 4.5 GB), so the notebook reads only the needed columns with compact
-types and uses DuckDB for the biggest files. It was developed on a laptop with 8 GB of RAM.
+types and uses DuckDB for the biggest files. It was developed on a laptop with 8 GB of RAM; the whole
+data preparation (Part 1) runs in about 30 s with about 1.5 GB peak memory.
 
 ## Data sources and versions
 
@@ -60,3 +61,69 @@ ACM Transactions on Interactive Intelligent Systems (TiiS) 5, 4: 19:1–19:19. <
 IMDb data: <https://developer.imdb.com/non-commercial-datasets/> (consulted 12/10/2026)
 
 ## Data dictionary
+
+The data preparation produces three files in `data/processed/`:
+
+| File | Content | Size | In git |
+|---|---|---|---|
+| `movies.parquet` | one row per movie (77,330 rows) | 20 MB | yes |
+| `ratings.parquet` | one row per (user, movie) rating (31,688,601 rows) | 156 MB | no: above GitHub's 100 MB limit; recreate it by running the notebook |
+| `preprocessing_log.csv` | row counts of every preparation step (rows in/out, matches, missing values) | 3 KB | yes |
+
+**How to load them**
+```python
+import pandas as pd
+movies = pd.read_parquet("data/processed/movies.parquet")
+ratings = pd.read_parquet("data/processed/ratings.parquet")   # about 0.6 GB in memory
+```
+List columns (e.g. `genres`, `cast`) come back as NumPy arrays; use `movies["genres"].map(list)` for Python lists.
+To read only part of the ratings without loading everything, use DuckDB, e.g.
+`duckdb.sql("SELECT * FROM 'data/processed/ratings.parquet' WHERE userId <= 10000").df()`.
+
+### `movies.parquet`
+
+Missing values: numbers and text use `<NA>` / `NaN`; list columns use an empty list.
+All list columns are in IMDb order (for `cast`: billing order). Name and ID lists are aligned
+(`directors[i]` is the person with ID `director_ids[i]`).
+
+| Column | Type | Meaning | Source | Missing |
+|---|---|---|---|---|
+| `movieId` | int32 | MovieLens movie ID (key, joins with `ratings.parquet`) | MovieLens `movies.csv` | none |
+| `imdbId` | string | IMDb ID, `tt` + 7 or 8 digits (e.g. `tt0114709`) | MovieLens `links.csv`, formatted; 65 IDs corrected by title + year matching | none |
+| `tmdbId` | Int32 | The Movie Database ID | MovieLens `links.csv` | 82 |
+| `title` | string | Movie title as on IMDb (`primaryTitle`); sometimes in the original language | IMDb `title.basics` | none |
+| `title_ml` | string | MovieLens title without the year (articles may be at the end, e.g. `Living Daylights, The`) | MovieLens `movies.csv` | none |
+| `year` | Int16 | Release year from the MovieLens title; IMDb `startYear` when MovieLens has none | MovieLens, IMDb `title.basics` | 3 |
+| `runtime` | Int16 | Running time in minutes | IMDb `title.basics` | 213 |
+| `titleType` | string | `movie` or `tvMovie` (made-for-TV film) | IMDb `title.basics` | none |
+| `genres` | list of strings | MovieLens genres (18 labels, `IMAX` removed); for movies without MovieLens genres, IMDb genres translated to MovieLens names | MovieLens `movies.csv`, IMDb | 67 empty |
+| `imdb_genres` | list of strings | Original IMDb genres (richer vocabulary, e.g. Biography, History, Sport) | IMDb `title.basics` | 81 empty |
+| `directors` / `director_ids` | list of strings | Directors' names / IMDb person IDs (`nm...`) | IMDb `title.crew` + `name.basics` | 131 empty |
+| `writers` / `writer_ids` | list of strings | Writers' names / IMDb person IDs | IMDb `title.crew` + `name.basics` | 3,641 empty |
+| `cast` / `cast_ids` | list of strings | Main actors and actresses (at most 10), in billing order / IMDb person IDs | IMDb `title.principals` + `name.basics` | 5,799 empty (97% documentaries) |
+| `imdb_rating` | float32 | IMDb average user rating (1–10) | IMDb `title.ratings` | 77 |
+| `imdb_votes` | Int32 | Number of IMDb votes behind `imdb_rating` | IMDb `title.ratings` | 77 |
+| `ml_num_ratings` | int32 | Number of MovieLens ratings in `ratings.parquet` (0 = never rated) | computed from `ratings.parquet` | none |
+| `ml_mean_rating` | float32 | Mean MovieLens rating (0.5–5) | computed from `ratings.parquet` | 2,892 (movies with no rating) |
+
+A handful of person IDs (5) have no name in `name.basics`; their name is missing inside the names list.
+
+### `ratings.parquet`
+
+Sorted by `userId`, then `movieId`. Exactly one rating per (user, movie).
+
+| Column | Type | Meaning | Source | Missing |
+|---|---|---|---|---|
+| `userId` | int32 | MovieLens user ID (200,947 users) | MovieLens `ratings.csv` | none |
+| `movieId` | int32 | MovieLens movie ID; every value exists in `movies.parquet` | MovieLens `ratings.csv`; 21 duplicate IDs remapped to the kept ID | none |
+| `rating` | float32 | Rating from 0.5 to 5.0 stars, in steps of 0.5 | MovieLens `ratings.csv` | none |
+| `timestamp` | int64 | Time of the rating, in seconds since 1970-01-01 UTC (1995-01-09 to 2023-10-13); convert with `pd.to_datetime(ratings["timestamp"], unit="s")` | MovieLens `ratings.csv` | none |
+
+### What was removed and why (summary)
+
+From 87,585 MovieLens movies to 77,330:
+144 movies whose IMDb ID no longer exists and could not be recovered, 21 duplicates merged into another
+`movieId`, 10,059 titles that are not `movie`/`tvMovie` on IMDb (shorts, videos, TV series/episodes, TV specials),
+31 adult titles. Ratings of removed movies were dropped (310,929, i.e. 0.97%); for the merged duplicates, users who
+rated both copies keep only their most recent rating (674 ratings). No minimum number of ratings per user or movie
+is applied. Details and all counts: Part 1 of the notebook and `preprocessing_log.csv`.
