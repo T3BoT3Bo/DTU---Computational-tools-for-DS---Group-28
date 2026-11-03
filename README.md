@@ -38,7 +38,8 @@ read with the same environment.
    - IMDb non-commercial datasets: `title.basics.tsv.gz`, `title.ratings.tsv.gz`, `title.crew.tsv.gz`, `name.basics.tsv.gz` and `title.principals.tsv.gz`,
      and decompress them to `.tsv`.
    - All The files are compressed and uploaded on this [Google Drive Link](https://drive.google.com/file/d/1Rq9snvwRTviRQIPzgYMHTmBMkshRy9W8/view?usp=sharing)
-3.**Put the raw files in one folder**, then set `DATA_DIR` in the first code cell of the notebook to that folder:
+
+3. **Put the raw files in one folder**, then set `DATA_DIR` in the first code cell of the notebook to that folder:
    ```
    DATA_DIR/
    ├── ml-32m/            (links.csv, movies.csv, ratings.csv, tags.csv)
