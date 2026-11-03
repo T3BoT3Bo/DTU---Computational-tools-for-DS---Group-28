@@ -34,11 +34,11 @@ read with the same environment.
 **Full run: rebuild the clean data from the raw files** (optional, about 8 GB of downloads):
 1. Create the environment as above.
 2. **Download the raw data** (not included in the repository: the files are far above GitHub's 100 MB limit):
-   - MovieLens ml-32m: <https://grouplens.org/datasets/movielens/32m/> → unzip to get the folder `ml-32m/`.
-   - IMDb non-commercial datasets: <https://datasets.imdbws.com/> → download `title.basics.tsv.gz`,
-     `title.ratings.tsv.gz`, `title.crew.tsv.gz`, `name.basics.tsv.gz` and `title.principals.tsv.gz`,
+   - MovieLens ml-32m: Get the folder `ml-32m/`.
+   - IMDb non-commercial datasets: `title.basics.tsv.gz`, `title.ratings.tsv.gz`, `title.crew.tsv.gz`, `name.basics.tsv.gz` and `title.principals.tsv.gz`,
      and decompress them to `.tsv`.
-3. **Put the raw files in one folder**, then set `DATA_DIR` in the first code cell of the notebook to that folder:
+   - All The files are compressed and uploaded on this [Google Drive Link](https://drive.google.com/file/d/1Rq9snvwRTviRQIPzgYMHTmBMkshRy9W8/view?usp=sharing)
+3.**Put the raw files in one folder**, then set `DATA_DIR` in the first code cell of the notebook to that folder:
    ```
    DATA_DIR/
    ├── ml-32m/            (links.csv, movies.csv, ratings.csv, tags.csv)
