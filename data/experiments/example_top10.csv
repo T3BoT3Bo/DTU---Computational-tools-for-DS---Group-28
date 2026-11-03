@@ -1,0 +1,11 @@
+movieId,rank,title,year,predicted_rating
+858,1,The Godfather,1972,4.653141829486915
+1197,2,The Princess Bride,1987,4.560910465324658
+1221,3,The Godfather Part II,1974,4.533226386303662
+318,4,The Shawshank Redemption,1994,4.52434068696984
+50,5,The Usual Suspects,1995,4.522975946562995
+296,6,Pulp Fiction,1994,4.5009188450040885
+1193,7,One Flew Over the Cuckoo's Nest,1975,4.4991050336365035
+7361,8,Eternal Sunshine of the Spotless Mind,2004,4.4334210061961326
+1136,9,Monty Python and the Holy Grail,1975,4.426112846211625
+2329,10,American History X,1998,4.421294520106979

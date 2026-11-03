@@ -139,3 +139,30 @@ From 87,585 MovieLens movies to 77,330:
 31 adult titles. Ratings of removed movies were dropped (310,929, i.e. 0.97%); for the merged duplicates, users who
 rated both copies keep only their most recent rating (674 ratings). No minimum number of ratings per user or movie
 is applied. Details and all counts: Part 1 of the notebook and `preprocessing_log.csv`.
+
+## Independent recommenders (Part 2)
+
+Part 2 compares genre-based K-means, two-pass PCY, and biased matrix factorization
+with SGD. Popularity is a separate baseline. Each method ranks by its own scores;
+there is no hybrid, reranking by another model, or popularity fallback.
+K-means ranks cluster movie-like counts, PCY ranks summed frequent-pair supports,
+and matrix factorization ranks predicted ratings. Short lists are allowed.
+
+```bash
+.venv/bin/python recommender.py --users 300 --epochs 5 --eval-users 100
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+Run Part 2 in `MovieRecommender.ipynb` to compare the algorithms and look up a
+user's results from each method. Outputs in `data/experiments/` are
+`ranking_metrics.csv`, `summary.json`, and `top10_by_algorithm.csv` (five users).
+The existing NumPy, pandas and DuckDB dependencies are sufficient.
+
+A deterministic user sample and the same per-user chronological 80/20 split are
+used for all methods. This is not a global chronological simulation. Ranking
+metrics use held-out ratings >= 4 as relevant; recall includes unseen test-only
+movies, and precision always divides by ten. List fill measures short lists.
+RMSE/MAE apply only to matrix factorization. PCY baskets are capped at 100 recent
+training likes, minimum support is five; K-means uses eight clusters. Defaults
+are exploratory: reserve validation data before tuning. Scale gradually because
+pure Python SGD and pair enumeration are intended as a course prototype.

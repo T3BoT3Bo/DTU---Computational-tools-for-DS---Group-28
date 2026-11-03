@@ -1,0 +1,29 @@
+{
+  "users": 300,
+  "train_ratings": 40311,
+  "test_ratings": 9938,
+  "epochs": 5,
+  "seed": 28,
+  "factors": 16,
+  "clusters": 8,
+  "support": 5,
+  "basket_limit": 100,
+  "training_rmse": [
+    0.8735852426917144,
+    0.8499407104578224,
+    0.835464885504104,
+    0.8252160322679207,
+    0.8154850297714653
+  ],
+  "davies_bouldin": 1.689351201057434,
+  "kmeans_training_seconds": 0.07205170900010671,
+  "pcy_training_seconds": 0.15274491700006365,
+  "popularity_training_seconds": 0.016206209000074523,
+  "mf_training_seconds": 0.7604236669999409,
+  "counted_pair_candidates": 12256,
+  "frequent_pairs": 7926,
+  "frequent_bucket_fraction": 0.010416968749093753,
+  "mf_rmse": 0.8587881892621951,
+  "mf_mae": 0.653365382419294,
+  "cold_item_fraction": 0.14670959951700543
+}
