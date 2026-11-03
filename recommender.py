@@ -241,20 +241,42 @@ def evaluate(model, test, max_users=100):
                                 'cold_item_fraction': float((~test.movieId.isin(model.items)).mean())}
 
 
-def run(users=300, epochs=5, eval_users=100, output='data/experiments'):
+def run(users=300, epochs=5, eval_users=100, output='data/experiments', include_user=None):
     if users < 2 or epochs < 1 or eval_users < 1:
         raise ValueError('Use at least two users, one epoch and one evaluation user')
-    # Select users by a deterministic hash, not by their amount of activity.
+    # Select users by a deterministic hash, optionally reserving one sample slot.
     with duckdb.connect() as con:
-        ratings = con.execute("""
-            WITH selected AS (
-                SELECT userId FROM 'data/processed/ratings/*.parquet'
-                GROUP BY userId HAVING count(*) >= 5
-                ORDER BY hash(userId, 28), userId LIMIT ?
-            )
-            SELECT r.* FROM 'data/processed/ratings/*.parquet' r
-            JOIN selected USING (userId)
-        """, [users]).df()
+        if include_user is None:
+            sample_query = """
+                WITH selected AS (
+                    SELECT userId FROM 'data/processed/ratings/*.parquet'
+                    GROUP BY userId HAVING count(*) >= 5
+                    ORDER BY hash(userId, 28), userId LIMIT ?
+                )
+                SELECT r.* FROM 'data/processed/ratings/*.parquet' r
+                JOIN selected USING (userId)
+            """
+            sample_params = [users]
+        else:
+            sample_query = """
+                WITH eligible AS (
+                    SELECT userId FROM 'data/processed/ratings/*.parquet'
+                    GROUP BY userId HAVING count(*) >= 5
+                ), selected AS (
+                    SELECT userId FROM eligible WHERE userId <> ?
+                    ORDER BY hash(userId, 28), userId LIMIT ?
+                ), sampled AS (
+                    SELECT userId FROM selected
+                    UNION
+                    SELECT userId FROM eligible WHERE userId = ?
+                )
+                SELECT r.* FROM 'data/processed/ratings/*.parquet' r
+                JOIN sampled USING (userId)
+            """
+            sample_params = [int(include_user), users - 1, int(include_user)]
+        ratings = con.execute(sample_query, sample_params).df()
+    if include_user is not None and int(include_user) not in set(ratings.userId):
+        raise ValueError(f'User {include_user} is not present or has fewer than five ratings')
     movies = pd.read_parquet('data/processed/movies.parquet')
     train, test = chronological_split(ratings)
     model = RecommenderComparison(epochs=epochs).fit(train, movies)

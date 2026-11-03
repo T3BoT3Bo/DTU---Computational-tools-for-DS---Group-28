@@ -1,7 +1,7 @@
 {
   "users": 300,
-  "train_ratings": 40311,
-  "test_ratings": 9938,
+  "train_ratings": 40339,
+  "test_ratings": 9944,
   "epochs": 5,
   "seed": 28,
   "factors": 16,
@@ -9,21 +9,21 @@
   "support": 5,
   "basket_limit": 100,
   "training_rmse": [
-    0.8735852426917144,
-    0.8499407104578224,
-    0.835464885504104,
-    0.8252160322679207,
-    0.8154850297714653
+    0.871643702847651,
+    0.8484373149358859,
+    0.8338470276067254,
+    0.8242274263434394,
+    0.8145868776526504
   ],
-  "davies_bouldin": 1.689351201057434,
-  "kmeans_training_seconds": 0.07205170900010671,
-  "pcy_training_seconds": 0.15274491700006365,
-  "popularity_training_seconds": 0.016206209000074523,
-  "mf_training_seconds": 0.7604236669999409,
-  "counted_pair_candidates": 12256,
-  "frequent_pairs": 7926,
-  "frequent_bucket_fraction": 0.010416968749093753,
-  "mf_rmse": 0.8587881892621951,
-  "mf_mae": 0.653365382419294,
-  "cold_item_fraction": 0.14670959951700543
+  "davies_bouldin": 1.6913994550704956,
+  "kmeans_training_seconds": 0.10391362500377,
+  "pcy_training_seconds": 0.11365262500476092,
+  "popularity_training_seconds": 0.008489959000144154,
+  "mf_training_seconds": 0.7936225410085171,
+  "counted_pair_candidates": 12316,
+  "frequent_pairs": 7917,
+  "frequent_bucket_fraction": 0.010431968704093887,
+  "mf_rmse": 0.8581866232635117,
+  "mf_mae": 0.6527813153968332,
+  "cold_item_fraction": 0.14641995172968625
 }
