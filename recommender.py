@@ -10,14 +10,64 @@ import numpy as np
 import pandas as pd
 
 
-def chronological_split(ratings):
-    """Hold out each user's latest 20%; users need at least five observations."""
+def chronological_split(ratings, val_fraction=0.1, test_fraction=0.2):
+    """Hold out validation and test windows per user; users need at least five observations."""
+    if not 0 <= val_fraction < 1 or not 0 < test_fraction < 1:
+        raise ValueError(
+            'val_fraction and test_fraction must be in [0, 1) and test_fraction > 0')
+    if val_fraction + test_fraction >= 1:
+        raise ValueError('val_fraction + test_fraction must be smaller than 1')
+    ordered = ratings.sort_values(['userId', 'timestamp', 'movieId']).copy()
+    sizes = ordered.groupby('userId')['movieId'].transform('size')
+    ordered = ordered[sizes >= 5].copy()
+    sizes = ordered.groupby('userId')['movieId'].transform('size')
+    train_frames = []
+    val_frames = []
+    test_frames = []
+    for _, group in ordered.groupby('userId', sort=False):
+        n = len(group)
+        test_count = max(1, int(np.floor(n * test_fraction)))
+        val_count = max(1, int(np.floor(n * val_fraction))
+                        ) if val_fraction > 0 else 0
+        while val_fraction > 0 and test_count + val_count >= n:
+            if val_count > 1:
+                val_count -= 1
+            elif test_count > 1:
+                test_count -= 1
+            else:
+                break
+        if val_count == 0:
+            split_index = n - test_count
+            train_frames.append(group.iloc[:split_index])
+            test_frames.append(group.iloc[split_index:])
+        else:
+            test_start = n - test_count
+            val_start = test_start - val_count
+            train_frames.append(group.iloc[:val_start])
+            val_frames.append(group.iloc[val_start:test_start])
+            test_frames.append(group.iloc[test_start:])
+    train = pd.concat(
+        train_frames, ignore_index=True) if train_frames else ordered.iloc[0:0].copy()
+    val = pd.concat(
+        val_frames, ignore_index=True) if val_frames else ordered.iloc[0:0].copy()
+    test = pd.concat(
+        test_frames, ignore_index=True) if test_frames else ordered.iloc[0:0].copy()
+    return (train.sort_values(['userId', 'timestamp', 'movieId']).reset_index(drop=True),
+            val.sort_values(['userId', 'timestamp', 'movieId']
+                            ).reset_index(drop=True),
+            test.sort_values(['userId', 'timestamp', 'movieId']).reset_index(drop=True))
+
+
+# Backwards-compatible wrapper: keep the earlier two-way split behaviour when needed.
+def chronological_split_legacy(ratings, test_fraction=0.2):
+    """Return (train, test) using the original single-holdout logic."""
     ordered = ratings.sort_values(['userId', 'timestamp', 'movieId']).copy()
     sizes = ordered.groupby('userId')['movieId'].transform('size')
     ordered = ordered[sizes >= 5].copy()
     sizes = ordered.groupby('userId')['movieId'].transform('size')
     position = ordered.groupby('userId').cumcount()
-    test = position >= sizes - np.maximum(1, np.floor(sizes * .2).astype(int))
+    test = position >= sizes - \
+        np.maximum(1, np.floor(sizes * test_fraction).astype(int))
     return ordered[~test].copy(), ordered[test].copy()
 
 
@@ -28,6 +78,7 @@ def pcy(baskets, support=5, buckets=1000003):
     baskets = [sorted(set(b)) for b in baskets]
     singles = Counter()
     counts = np.zeros(buckets, dtype=np.int64)
+
     def bucket(a, b):
         return (int(a) * 73856093 + int(b) * 19349663) % buckets
     for basket in baskets:
@@ -53,14 +104,16 @@ def kmeans(features, k=8, seed=28, iterations=50):
     centers = features[rng.choice(len(features), k, replace=False)].copy()
     previous = None
     for _ in range(iterations):
-        distance = ((features[:, None, :] - centers[None, :, :]) ** 2).sum(axis=2)
+        distance = (
+            (features[:, None, :] - centers[None, :, :]) ** 2).sum(axis=2)
         labels = distance.argmin(axis=1)
         if previous is not None and np.array_equal(labels, previous):
             break
         previous = labels.copy()
         for cluster in range(k):
             members = features[labels == cluster]
-            centers[cluster] = members.mean(axis=0) if len(members) else features[rng.integers(len(features))]
+            centers[cluster] = members.mean(axis=0) if len(
+                members) else features[rng.integers(len(features))]
     return labels
 
 
@@ -69,7 +122,8 @@ def davies_bouldin(features, labels):
     if len(groups) < 2:
         return float('nan')
     centers = np.array([g.mean(axis=0) for g in groups])
-    radii = np.array([np.linalg.norm(g - c, axis=1).mean() for g, c in zip(groups, centers)])
+    radii = np.array([np.linalg.norm(g - c, axis=1).mean()
+                     for g, c in zip(groups, centers)])
     distances = np.linalg.norm(centers[:, None] - centers[None, :], axis=2)
     np.fill_diagonal(distances, np.inf)
     ratios = np.divide(radii[:, None] + radii[None, :], distances,
@@ -84,7 +138,7 @@ class RecommenderComparison:
         self.support, self.seed = support, seed
         self.basket_limit = basket_limit
 
-    def fit(self, train, movies):
+    def fit(self, train, movies, validation=None):
         started = perf_counter()
         self.movies = movies.set_index('movieId')
         self.users = np.sort(train.userId.unique())
@@ -95,13 +149,16 @@ class RecommenderComparison:
         # Training-only weighted popularity avoids full-dataset metadata statistics.
         stats = train.groupby('movieId').rating.agg(['count', 'mean'])
         self.mean = float(train.rating.mean())
-        popularity = (stats['count'] * stats['mean'] + 20 * self.mean) / (stats['count'] + 20)
-        self.popular = popularity.sort_values(ascending=False, kind='stable').index.to_numpy()
+        popularity = (stats['count'] * stats['mean'] +
+                      20 * self.mean) / (stats['count'] + 20)
+        self.popular = popularity.sort_values(
+            ascending=False, kind='stable').index.to_numpy()
         self.popularity_seconds = perf_counter() - started
         started = perf_counter()
         genres = sorted({g for gs in movies.genres for g in gs})
         genre_index = {g: i for i, g in enumerate(genres)}
-        item_genres = np.zeros((len(self.items), len(genres)), dtype=np.float32)
+        item_genres = np.zeros(
+            (len(self.items), len(genres)), dtype=np.float32)
         for i, m in enumerate(self.items):
             gs = self.movies.loc[m, 'genres']
             for g in gs:
@@ -109,8 +166,10 @@ class RecommenderComparison:
         ui = train.userId.map(self.user_index).to_numpy()
         mi = train.movieId.map(self.item_index).to_numpy()
         values = train.rating.to_numpy(dtype=float)
-        preferences = np.zeros((len(self.users), len(genres)), dtype=np.float32)
-        np.add.at(preferences, ui, item_genres[mi] * np.maximum(values - 3, 0)[:, None])
+        preferences = np.zeros(
+            (len(self.users), len(genres)), dtype=np.float32)
+        np.add.at(preferences, ui,
+                  item_genres[mi] * np.maximum(values - 3, 0)[:, None])
         norm = np.linalg.norm(preferences, axis=1, keepdims=True)
         preferences /= np.maximum(norm, 1e-12)
         self.labels = kmeans(preferences, self.clusters, self.seed)
@@ -122,8 +181,10 @@ class RecommenderComparison:
         self.kmeans_seconds = perf_counter() - started
         started = perf_counter()
         # Limit each basket to its most recent likes: explicit quadratic-cost control.
-        liked = train[train.rating >= 4].sort_values(['userId', 'timestamp', 'movieId'])
-        baskets = liked.groupby('userId').tail(self.basket_limit).groupby('userId').movieId.apply(list)
+        liked = train[train.rating >= 4].sort_values(
+            ['userId', 'timestamp', 'movieId'])
+        baskets = liked.groupby('userId').tail(
+            self.basket_limit).groupby('userId').movieId.apply(list)
         pairs, self.pcy_stats = pcy(baskets, self.support)
         self.neighbors = defaultdict(list)
         for (a, b), count in pairs.items():
@@ -138,17 +199,35 @@ class RecommenderComparison:
         self.bu = np.zeros(len(self.users))
         self.bi = np.zeros(len(self.items))
         self.training_rmse = []
+        self.validation_rmse = []
+        self.training_mae = []
+        self.validation_mae = []
+        validation_rows = validation.reset_index(
+            drop=True) if validation is not None else None
         for _ in range(self.epochs):
             for row in rng.permutation(len(train)):
                 u, m, rating = ui[row], mi[row], values[row]
                 old_p, old_q = self.p[u].copy(), self.q[m].copy()
-                error = rating - (self.mean + self.bu[u] + self.bi[m] + old_p @ old_q)
+                error = rating - \
+                    (self.mean + self.bu[u] + self.bi[m] + old_p @ old_q)
                 self.bu[u] += .01 * (error - .05 * self.bu[u])
                 self.bi[m] += .01 * (error - .05 * self.bi[m])
                 self.p[u] += .01 * (error * old_q - .05 * old_p)
                 self.q[m] += .01 * (error * old_p - .05 * old_q)
-            pred = self.mean + self.bu[ui] + self.bi[mi] + np.einsum('ij,ij->i', self.p[ui], self.q[mi])
-            self.training_rmse.append(float(np.sqrt(np.mean((values - pred) ** 2))))
+            pred = self.mean + self.bu[ui] + self.bi[mi] + \
+                np.einsum('ij,ij->i', self.p[ui], self.q[mi])
+            self.training_rmse.append(
+                float(np.sqrt(np.mean((values - pred) ** 2))))
+            self.training_mae.append(float(np.abs(values - pred).mean()))
+            if validation_rows is not None:
+                val_pred = np.empty(len(validation_rows))
+                for user, indices in validation_rows.groupby('userId').groups.items():
+                    val_pred[indices] = self.predict(
+                        user, validation_rows.iloc[indices].movieId)
+                val_error = validation_rows.rating.to_numpy() - val_pred
+                self.validation_rmse.append(
+                    float(np.sqrt(np.mean(val_error ** 2))))
+                self.validation_mae.append(float(np.abs(val_error).mean()))
         self.mf_seconds = perf_counter() - started
         return self
 
@@ -157,7 +236,9 @@ class RecommenderComparison:
         result = []
         for item in items:
             m = self.item_index.get(int(item))
-            score = self.mean + (self.bu[u] if u is not None else 0) + (self.bi[m] if m is not None else 0)
+            score = self.mean + \
+                (self.bu[u] if u is not None else 0) + \
+                (self.bi[m] if m is not None else 0)
             if u is not None and m is not None:
                 score += self.p[u] @ self.q[m]
             result.append(score)
@@ -209,7 +290,8 @@ def evaluate(model, test, max_users=100):
     """Full training-catalog ranking; binary relevance is held-out rating >= 4."""
     relevant = test[test.rating >= 4].groupby('userId').movieId.apply(set)
     rng = np.random.default_rng(model.seed)
-    users = rng.choice(relevant.index.to_numpy(), min(max_users, len(relevant)), replace=False)
+    users = rng.choice(relevant.index.to_numpy(), min(
+        max_users, len(relevant)), replace=False)
     rows = []
     for method in ['popularity', 'kmeans', 'pcy', 'mf']:
         measurements = []
@@ -228,7 +310,8 @@ def evaluate(model, test, max_users=100):
             measurements.append([hits.sum() / 10, hits.sum() / len(truth), dcg / ideal,
                                  len(set(candidates) & truth) / len(truth),
                                  1 - len(candidates) / max(1, eligible), len(recommended) / 10])
-        means = np.mean(measurements, axis=0) if measurements else [float('nan')] * 6
+        means = np.mean(measurements, axis=0) if measurements else [
+            float('nan')] * 6
         rows.append(dict(zip(['method', 'precision@10', 'recall@10', 'ndcg@10',
                               'candidate_recall', 'candidate_reduction', 'list_fill@10', 'ranking_seconds', 'users'],
                              [method, *means, ranking_seconds, len(users)])))
@@ -243,7 +326,8 @@ def evaluate(model, test, max_users=100):
 
 def run(users=300, epochs=5, eval_users=100, output='data/experiments', include_user=None):
     if users < 2 or epochs < 1 or eval_users < 1:
-        raise ValueError('Use at least two users, one epoch and one evaluation user')
+        raise ValueError(
+            'Use at least two users, one epoch and one evaluation user')
     # Select users by a deterministic hash, optionally reserving one sample slot.
     with duckdb.connect() as con:
         if include_user is None:
@@ -276,19 +360,24 @@ def run(users=300, epochs=5, eval_users=100, output='data/experiments', include_
             sample_params = [int(include_user), users - 1, int(include_user)]
         ratings = con.execute(sample_query, sample_params).df()
     if include_user is not None and int(include_user) not in set(ratings.userId):
-        raise ValueError(f'User {include_user} is not present or has fewer than five ratings')
+        raise ValueError(
+            f'User {include_user} is not present or has fewer than five ratings')
     movies = pd.read_parquet('data/processed/movies.parquet')
-    train, test = chronological_split(ratings)
-    model = RecommenderComparison(epochs=epochs).fit(train, movies)
+    train, val, test = chronological_split(ratings)
+    model = RecommenderComparison(epochs=epochs).fit(
+        train, movies, validation=val)
     metrics, prediction = evaluate(model, test, eval_users)
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     metrics.to_csv(output / 'ranking_metrics.csv', index=False)
     import json
-    summary = dict(users=users, train_ratings=len(train), test_ratings=len(test), epochs=epochs,
+    summary = dict(users=users, train_ratings=len(train), val_ratings=len(val), test_ratings=len(test), epochs=epochs,
                    seed=model.seed, factors=model.factors, clusters=model.clusters,
-                   support=model.support,
-                   basket_limit=model.basket_limit, training_rmse=model.training_rmse,
+                   support=model.support, basket_limit=model.basket_limit,
+                   training_rmse=model.training_rmse,
+                   validation_rmse=model.validation_rmse,
+                   training_mae=model.training_mae,
+                   validation_mae=model.validation_mae,
                    davies_bouldin=model.db_index, kmeans_training_seconds=model.kmeans_seconds,
                    pcy_training_seconds=model.pcy_seconds, popularity_training_seconds=model.popularity_seconds,
                    mf_training_seconds=model.mf_seconds, **model.pcy_stats, **prediction)
