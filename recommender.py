@@ -1,4 +1,4 @@
-"""Independent movie recommendation experiments (NumPy + DuckDB)."""
+"""Movie recommendation experiments (NumPy + DuckDB)."""
 import argparse
 from collections import Counter, defaultdict
 from itertools import combinations
@@ -8,6 +8,10 @@ from time import perf_counter
 import duckdb
 import numpy as np
 import pandas as pd
+
+BASE_METHODS = ('popularity', 'kmeans', 'pcy', 'mf')
+METHODS = (*BASE_METHODS, 'hybrid')
+RRF_OFFSET = 60
 
 
 def chronological_split(ratings, val_fraction=0.1, test_fraction=0.2):
@@ -245,12 +249,20 @@ class RecommenderComparison:
         return np.clip(result, .5, 5)
 
     def scores(self, user, method):
-        """Each algorithm supplies its own ranking; no cross-method reranking."""
-        if method not in ('popularity', 'mf', 'kmeans', 'pcy'):
+        """Score unseen training-catalog movies with a baseline or rank fusion."""
+        if method not in METHODS:
             raise ValueError(f'Unknown method: {method}')
         if user not in self.user_index:
             raise ValueError(f'User {user} is not in the training sample')
         seen = self.seen[user]
+        if method == 'hybrid':
+            fused = Counter()
+            for component in BASE_METHODS:
+                scores = self.scores(user, component)
+                ranked = sorted(scores, key=lambda m: (-scores[m], m))
+                for rank, movie in enumerate(ranked, start=1):
+                    fused[movie] += 1 / (RRF_OFFSET + rank)
+            return dict(fused)
         if method == 'popularity':
             return {int(m): float(len(self.popular) - i)
                     for i, m in enumerate(self.popular) if m not in seen}
@@ -293,7 +305,7 @@ def evaluate(model, test, max_users=100):
     users = rng.choice(relevant.index.to_numpy(), min(
         max_users, len(relevant)), replace=False)
     rows = []
-    for method in ['popularity', 'kmeans', 'pcy', 'mf']:
+    for method in METHODS:
         measurements = []
         ranking_seconds = 0.0
         for user in users:
@@ -380,12 +392,13 @@ def run(users=300, epochs=5, eval_users=100, output='data/experiments', include_
                    validation_mae=model.validation_mae,
                    davies_bouldin=model.db_index, kmeans_training_seconds=model.kmeans_seconds,
                    pcy_training_seconds=model.pcy_seconds, popularity_training_seconds=model.popularity_seconds,
-                   mf_training_seconds=model.mf_seconds, **model.pcy_stats, **prediction)
+                   mf_training_seconds=model.mf_seconds,
+                   hybrid_rrf_offset=RRF_OFFSET, **model.pcy_stats, **prediction)
     (output / 'summary.json').write_text(json.dumps(summary, indent=2))
     recommendations = pd.concat([
         model.recommendation_table(int(user), method)
         for user in model.users[:5]
-        for method in ['popularity', 'kmeans', 'pcy', 'mf']
+        for method in METHODS
     ], ignore_index=True)
     recommendations.to_csv(output / 'top10_by_algorithm.csv', index=False)
     print(metrics.to_string(index=False))

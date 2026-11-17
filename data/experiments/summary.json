@@ -1,6 +1,7 @@
 {
   "users": 300,
-  "train_ratings": 40339,
+  "train_ratings": 35436,
+  "val_ratings": 4903,
   "test_ratings": 9944,
   "epochs": 5,
   "seed": 28,
@@ -9,21 +10,43 @@
   "support": 5,
   "basket_limit": 100,
   "training_rmse": [
-    0.871643702847651,
-    0.8484373149358859,
-    0.8338470276067254,
-    0.8242274263434394,
-    0.8145868776526504
+    0.8698288687706498,
+    0.8447658467225364,
+    0.8301885249023542,
+    0.8193304104550926,
+    0.8104640996691529
   ],
-  "davies_bouldin": 1.6913994550704956,
-  "kmeans_training_seconds": 0.10391362500377,
-  "pcy_training_seconds": 0.11365262500476092,
-  "popularity_training_seconds": 0.008489959000144154,
-  "mf_training_seconds": 0.7936225410085171,
-  "counted_pair_candidates": 12316,
-  "frequent_pairs": 7917,
-  "frequent_bucket_fraction": 0.010431968704093887,
-  "mf_rmse": 0.8581866232635117,
-  "mf_mae": 0.6527813153968332,
-  "cold_item_fraction": 0.14641995172968625
+  "validation_rmse": [
+    0.9282401405192152,
+    0.9161905394062294,
+    0.907625798384687,
+    0.9028358796829824,
+    0.8991849654753848
+  ],
+  "training_mae": [
+    0.6696834972034449,
+    0.6443414441973178,
+    0.6325502982738396,
+    0.6234529842002465,
+    0.616941062574645
+  ],
+  "validation_mae": [
+    0.714447264601927,
+    0.7006926827974679,
+    0.6933432193468443,
+    0.6885549529757939,
+    0.686134274272818
+  ],
+  "davies_bouldin": 1.748072862625122,
+  "kmeans_training_seconds": 0.062041374999999954,
+  "pcy_training_seconds": 0.12168562500000002,
+  "popularity_training_seconds": 0.014075833000000038,
+  "mf_training_seconds": 0.741605917,
+  "hybrid_rrf_offset": 60,
+  "counted_pair_candidates": 10588,
+  "frequent_pairs": 7154,
+  "frequent_bucket_fraction": 0.009121972634082098,
+  "mf_rmse": 0.8676014113700203,
+  "mf_mae": 0.6596418316919429,
+  "cold_item_fraction": 0.16039823008849557
 }
