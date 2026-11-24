@@ -1,0 +1,81 @@
+step,metric,value
+1 inspect,movies in links.csv,87585
+1 inspect,movies in movies.csv,87585
+1 inspect,movieId in both files,87585
+1 inspect,missing imdbId,0
+1 inspect,missing tmdbId,124
+1 inspect,tmdbId shared by >1 movieId,72
+1 inspect,imdbId shared by >1 movieId,0
+1 inspect,titles without a final '(YYYY)',617
+1 inspect,titles with trailing whitespace,155
+1 inspect,'(no genres listed)',7080
+1 inspect,rows whose full title appears >1 time,401
+2 clean ML movies,rows,87585
+2 clean ML movies,movies with missing year,617
+2 clean ML movies,movies with no genre,7081
+2 clean ML movies,of which only had IMAX,1
+3 title.basics,titles in title.basics (all IMDb),12902085
+3 title.basics,our movies found in title.basics,87355
+3 title.basics,our movies NOT found,230
+3 title.basics,same year in ML and IMDb,79952
+3 title.basics,year differs by 1,5762
+3 title.basics,year differs by >1,1019
+3 title.basics,"ML year missing, IMDb has it",610
+3 title.basics,missing startYear in IMDb,12
+3 title.basics,missing runtime in IMDb,381
+3 title.basics,missing genres in IMDb,100
+3 title.basics,"no ML genre, IMDb has genres",7016
+3 title.basics,adult titles (isAdult = 1),36
+3 title.basics,primaryTitle != originalTitle,23642
+4a recover IDs,movies not found in IMDb,230
+4a recover IDs,recovered with a new imdbId,65
+4a recover IDs,duplicates of another ML movie (to merge),21
+4a recover IDs,not recoverable (dropped),144
+4a recover IDs,movies after step 4a,87420
+4b filter & enrich,removed: not movie/tvMovie,10070
+4b filter & enrich,removed: adult titles,31
+4b filter & enrich,year filled from IMDb,498
+4b filter & enrich,genres filled from IMDb,5369
+4b filter & enrich,movies after step 4,77319
+4b filter & enrich,missing year,3
+4b filter & enrich,missing runtime,211
+4b filter & enrich,no genre,68
+4b filter & enrich,tvMovie,6067
+5 ratings & crew,movies with IMDb rating,77244
+5 ratings & crew,movies without IMDb rating,75
+5 ratings & crew,movies with >=1 director,77184
+5 ratings & crew,movies without director,135
+5 ratings & crew,distinct directors,36251
+5 ratings & crew,movies with >=1 writer,73680
+5 ratings & crew,movies without writer,3639
+5 ratings & crew,distinct writers,74043
+5 ratings & crew,person IDs not found in name.basics,3
+6 cast,actor/actress rows for our movies,697545
+6 cast,movies with >=1 actor,71517
+6 cast,movies without actors,5802
+6 cast,distinct actors/actresses,257738
+6 cast,person IDs not found in name.basics,2
+6 cast,movies with 10 actors (IMDb maximum),63843
+6 cast,movies checked (with cast),71517
+6 cast,"duplicate groups (same title, year, cast)",0
+6 cast,movies in duplicate groups,0
+7 ratings,ratings in ratings.csv,32000204
+7 ratings,users in ratings.csv,200948
+7 ratings,movies with >=1 rating in ratings.csv,84432
+7 ratings,"duplicate (userId, movieId) pairs in raw file",0
+7 ratings,ratings dropped (movie removed),310922
+7 ratings,ratings moved from a duplicate movieId,7988
+7 ratings,ratings dropped (user rated both copies),674
+7 ratings,ratings after cleaning,31688608
+7 ratings,users after cleaning,200947
+7 ratings,users lost (all their movies removed),1
+7 ratings,movies with >=1 rating,74428
+7 ratings,movies in movie table without any rating,2891
+7 ratings,"ratings parquet size, all parts (MB)",156.7
+7 ratings,largest ratings part (MB),39.3
+7 ratings,movies kept without any rating,2891
+7 ratings,movies with >=10 ratings,29156
+7 ratings,movies with >=100 ratings,11777
+7 ratings,median ratings per movie,5
+8 final movies,movies,77319
+8 final movies,movies.parquet size (MB),20.8
