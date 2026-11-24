@@ -137,10 +137,11 @@ def davies_bouldin(features, labels):
 
 class RecommenderComparison:
     def __init__(self, factors=16, epochs=5, clusters=8, support=5, seed=28,
-                 basket_limit=100):
+                 basket_limit=100, learning_rate=.01, popularity_m=20):
         self.factors, self.epochs, self.clusters = factors, epochs, clusters
         self.support, self.seed = support, seed
         self.basket_limit = basket_limit
+        self.learning_rate, self.popularity_m = learning_rate, popularity_m
 
     def fit(self, train, movies, validation=None):
         started = perf_counter()
@@ -154,7 +155,8 @@ class RecommenderComparison:
         stats = train.groupby('movieId').rating.agg(['count', 'mean'])
         self.mean = float(train.rating.mean())
         popularity = (stats['count'] * stats['mean'] +
-                      20 * self.mean) / (stats['count'] + 20)
+                      self.popularity_m * self.mean) / (
+                          stats['count'] + self.popularity_m)
         self.popular = popularity.sort_values(
             ascending=False, kind='stable').index.to_numpy()
         self.popularity_seconds = perf_counter() - started
@@ -214,10 +216,14 @@ class RecommenderComparison:
                 old_p, old_q = self.p[u].copy(), self.q[m].copy()
                 error = rating - \
                     (self.mean + self.bu[u] + self.bi[m] + old_p @ old_q)
-                self.bu[u] += .01 * (error - .05 * self.bu[u])
-                self.bi[m] += .01 * (error - .05 * self.bi[m])
-                self.p[u] += .01 * (error * old_q - .05 * old_p)
-                self.q[m] += .01 * (error * old_p - .05 * old_q)
+                self.bu[u] += self.learning_rate * (
+                    error - .05 * self.bu[u])
+                self.bi[m] += self.learning_rate * (
+                    error - .05 * self.bi[m])
+                self.p[u] += self.learning_rate * (
+                    error * old_q - .05 * old_p)
+                self.q[m] += self.learning_rate * (
+                    error * old_p - .05 * old_q)
             pred = self.mean + self.bu[ui] + self.bi[mi] + \
                 np.einsum('ij,ij->i', self.p[ui], self.q[mi])
             self.training_rmse.append(
@@ -336,10 +342,14 @@ def evaluate(model, test, max_users=100):
                                 'cold_item_fraction': float((~test.movieId.isin(model.items)).mean())}
 
 
-def run(users=300, epochs=5, eval_users=100, output='data/experiments', include_user=None):
+def run(users=300, epochs=5, eval_users=100, output='data/experiments',
+        include_user=None, factors=16, clusters=8, support=5, basket_limit=100,
+        learning_rate=.01, popularity_m=20, evaluation_split='test'):
     if users < 2 or epochs < 1 or eval_users < 1:
         raise ValueError(
             'Use at least two users, one epoch and one evaluation user')
+    if evaluation_split not in {'validation', 'test'}:
+        raise ValueError("evaluation_split must be 'validation' or 'test'")
     # Select users by a deterministic hash, optionally reserving one sample slot.
     with duckdb.connect() as con:
         if include_user is None:
@@ -376,16 +386,22 @@ def run(users=300, epochs=5, eval_users=100, output='data/experiments', include_
             f'User {include_user} is not present or has fewer than five ratings')
     movies = pd.read_parquet('data/processed/movies.parquet')
     train, val, test = chronological_split(ratings)
-    model = RecommenderComparison(epochs=epochs).fit(
+    model = RecommenderComparison(
+        factors=factors, epochs=epochs, clusters=clusters, support=support,
+        basket_limit=basket_limit, learning_rate=learning_rate,
+        popularity_m=popularity_m).fit(
         train, movies, validation=val)
-    metrics, prediction = evaluate(model, test, eval_users)
+    evaluation_data = val if evaluation_split == 'validation' else test
+    metrics, prediction = evaluate(model, evaluation_data, eval_users)
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     metrics.to_csv(output / 'ranking_metrics.csv', index=False)
     import json
-    summary = dict(users=users, train_ratings=len(train), val_ratings=len(val), test_ratings=len(test), epochs=epochs,
+    summary = dict(users=users, train_ratings=len(train), val_ratings=len(val), test_ratings=len(test),
+                   evaluation_split=evaluation_split, epochs=epochs,
                    seed=model.seed, factors=model.factors, clusters=model.clusters,
                    support=model.support, basket_limit=model.basket_limit,
+                   learning_rate=model.learning_rate, popularity_m=model.popularity_m,
                    training_rmse=model.training_rmse,
                    validation_rmse=model.validation_rmse,
                    training_mae=model.training_mae,
@@ -411,5 +427,14 @@ if __name__ == '__main__':
     parser.add_argument('--users', type=int, default=300)
     parser.add_argument('--epochs', type=int, default=5)
     parser.add_argument('--eval-users', type=int, default=100)
+    parser.add_argument('--include-user', type=int)
+    parser.add_argument('--factors', type=int, default=16)
+    parser.add_argument('--clusters', type=int, default=8)
+    parser.add_argument('--support', type=int, default=5)
+    parser.add_argument('--basket-limit', type=int, default=100)
+    parser.add_argument('--learning-rate', type=float, default=.01)
+    parser.add_argument('--popularity-m', type=int, default=20)
+    parser.add_argument('--evaluation-split', choices=['validation', 'test'],
+                        default='test')
     parser.add_argument('--output', default='data/experiments')
     run(**vars(parser.parse_args()))
