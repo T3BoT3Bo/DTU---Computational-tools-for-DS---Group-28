@@ -78,4 +78,4 @@ step,metric,value
 7 ratings,movies with >=100 ratings,11777
 7 ratings,median ratings per movie,5
 8 final movies,movies,77319
-8 final movies,movies.parquet size (MB),20.8
+8 final movies,movies.parquet size (MB),20.3

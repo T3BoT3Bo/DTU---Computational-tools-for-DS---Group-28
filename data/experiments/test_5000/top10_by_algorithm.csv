@@ -1,0 +1,251 @@
+movieId,method,userId,rank,title,year,genres,score
+318,popularity,16,1,The Shawshank Redemption,1994,['Crime' 'Drama'],19382.0
+858,popularity,16,2,The Godfather,1972,['Crime' 'Drama'],19381.0
+1221,popularity,16,3,The Godfather Part II,1974,['Crime' 'Drama'],19380.0
+50,popularity,16,4,The Usual Suspects,1995,['Crime' 'Mystery' 'Thriller'],19379.0
+904,popularity,16,5,Rear Window,1954,['Mystery' 'Thriller'],19378.0
+296,popularity,16,6,Pulp Fiction,1994,['Comedy' 'Crime' 'Drama' 'Thriller'],19377.0
+1252,popularity,16,7,Chinatown,1974,['Crime' 'Film-Noir' 'Mystery' 'Thriller'],19375.0
+1193,popularity,16,8,One Flew Over the Cuckoo's Nest,1975,['Drama'],19373.0
+1203,popularity,16,9,12 Angry Men,1957,['Drama'],19372.0
+2324,popularity,16,10,Life Is Beautiful,1997,['Comedy' 'Drama' 'Romance' 'War'],19370.0
+457,kmeans,16,1,The Fugitive,1993,['Thriller'],67.0
+165,kmeans,16,2,Die Hard with a Vengeance,1995,['Action' 'Crime' 'Thriller'],64.0
+480,kmeans,16,3,Jurassic Park,1993,['Action' 'Adventure' 'Sci-Fi' 'Thriller'],58.0
+380,kmeans,16,4,True Lies,1994,['Action' 'Adventure' 'Comedy' 'Romance' 'Thriller'],57.0
+260,kmeans,16,5,Star Wars: Episode IV - A New Hope,1977,['Action' 'Adventure' 'Sci-Fi'],53.0
+733,kmeans,16,6,The Rock,1996,['Action' 'Adventure' 'Thriller'],51.0
+377,kmeans,16,7,Speed,1994,['Action' 'Romance' 'Thriller'],49.0
+1210,kmeans,16,8,Star Wars: Episode VI - Return of the Jedi,1983,['Action' 'Adventure' 'Sci-Fi'],45.0
+780,kmeans,16,9,Independence Day,1996,['Action' 'Adventure' 'Sci-Fi' 'Thriller'],44.0
+10,kmeans,16,10,GoldenEye,1995,['Action' 'Adventure' 'Thriller'],42.0
+318,pcy,16,1,The Shawshank Redemption,1994,['Crime' 'Drama'],3125.0
+3578,pcy,16,2,Gladiator,2000,['Action' 'Adventure' 'Drama'],2388.0
+296,pcy,16,3,Pulp Fiction,1994,['Comedy' 'Crime' 'Drama' 'Thriller'],2375.0
+260,pcy,16,4,Star Wars: Episode IV - A New Hope,1977,['Action' 'Adventure' 'Sci-Fi'],2227.0
+593,pcy,16,5,The Silence of the Lambs,1991,['Crime' 'Horror' 'Thriller'],1961.0
+858,pcy,16,6,The Godfather,1972,['Crime' 'Drama'],1924.0
+1210,pcy,16,7,Star Wars: Episode VI - Return of the Jedi,1983,['Action' 'Adventure' 'Sci-Fi'],1732.0
+60069,pcy,16,8,WALL·E,2008,['Adventure' 'Animation' 'Children' 'Romance' 'Sci-Fi'],1707.0
+50,pcy,16,9,The Usual Suspects,1995,['Crime' 'Mystery' 'Thriller'],1679.0
+47,pcy,16,10,Seven,1995,['Mystery' 'Thriller'],1665.0
+318,mf,16,1,The Shawshank Redemption,1994,['Crime' 'Drama'],3.5672155916822152
+955,mf,16,2,Bringing Up Baby,1938,['Comedy' 'Romance'],3.529531977840974
+922,mf,16,3,Sunset Boulevard,1950,['Drama' 'Film-Noir' 'Romance'],3.513074019797062
+904,mf,16,4,Rear Window,1954,['Mystery' 'Thriller'],3.50069949374604
+3030,mf,16,5,Yojimbo,1961,['Action' 'Adventure'],3.493605808184902
+3134,mf,16,6,Grand Illusion,1937,['Drama' 'War'],3.4887791973948765
+905,mf,16,7,It Happened One Night,1934,['Comedy' 'Romance'],3.4878822001267844
+1212,mf,16,8,The Third Man,1949,['Film-Noir' 'Mystery' 'Thriller'],3.4809073664770582
+858,mf,16,9,The Godfather,1972,['Crime' 'Drama'],3.458786545673911
+3000,mf,16,10,Princess Mononoke,1997,['Action' 'Adventure' 'Animation' 'Drama' 'Fantasy'],3.4367180325954987
+318,hybrid,16,1,The Shawshank Redemption,1994,['Crime' 'Drama'],0.05959699453551913
+858,hybrid,16,2,The Godfather,1972,['Crime' 'Drama'],0.05397002234424349
+50,hybrid,16,3,The Usual Suspects,1995,['Crime' 'Mystery' 'Thriller'],0.05031790188115727
+296,hybrid,16,4,Pulp Fiction,1994,['Comedy' 'Crime' 'Drama' 'Thriller'],0.05025530025530025
+1221,hybrid,16,5,The Godfather Part II,1974,['Crime' 'Drama'],0.04648064353946707
+593,hybrid,16,6,The Silence of the Lambs,1991,['Crime' 'Horror' 'Thriller'],0.0453254405635358
+260,hybrid,16,7,Star Wars: Episode IV - A New Hope,1977,['Action' 'Adventure' 'Sci-Fi'],0.04465091625995882
+47,hybrid,16,8,Seven,1995,['Mystery' 'Thriller'],0.040147133568186194
+3578,hybrid,16,9,Gladiator,2000,['Action' 'Adventure' 'Drama'],0.03899813583368983
+1210,hybrid,16,10,Star Wars: Episode VI - Return of the Jedi,1983,['Action' 'Adventure' 'Sci-Fi'],0.03847777655183571
+318,popularity,42,1,The Shawshank Redemption,1994,['Crime' 'Drama'],19382.0
+50,popularity,42,2,The Usual Suspects,1995,['Crime' 'Mystery' 'Thriller'],19379.0
+904,popularity,42,3,Rear Window,1954,['Mystery' 'Thriller'],19378.0
+296,popularity,42,4,Pulp Fiction,1994,['Comedy' 'Crime' 'Drama' 'Thriller'],19377.0
+2959,popularity,42,5,Fight Club,1999,['Action' 'Crime' 'Drama' 'Thriller'],19376.0
+1252,popularity,42,6,Chinatown,1974,['Crime' 'Film-Noir' 'Mystery' 'Thriller'],19375.0
+527,popularity,42,7,Schindler's List,1993,['Drama' 'War'],19374.0
+1203,popularity,42,8,12 Angry Men,1957,['Drama'],19372.0
+58559,popularity,42,9,The Dark Knight,2008,['Action' 'Crime' 'Drama'],19371.0
+2324,popularity,42,10,Life Is Beautiful,1997,['Comedy' 'Drama' 'Romance' 'War'],19370.0
+2571,kmeans,42,1,The Matrix,1999,['Action' 'Sci-Fi' 'Thriller'],142.0
+58559,kmeans,42,2,The Dark Knight,2008,['Action' 'Crime' 'Drama'],122.0
+7153,kmeans,42,3,The Lord of the Rings: The Return of the King,2003,['Action' 'Adventure' 'Drama' 'Fantasy'],120.0
+4993,kmeans,42,4,The Lord of the Rings: The Fellowship of the Ring,2001,['Adventure' 'Fantasy'],117.0
+5952,kmeans,42,5,The Lord of the Rings: The Two Towers,2002,['Adventure' 'Fantasy'],116.0
+318,kmeans,42,6,The Shawshank Redemption,1994,['Crime' 'Drama'],111.0
+79132,kmeans,42,7,Inception,2010,['Action' 'Crime' 'Drama' 'Mystery' 'Sci-Fi' 'Thriller'],110.0
+3578,kmeans,42,8,Gladiator,2000,['Action' 'Adventure' 'Drama'],87.0
+33794,kmeans,42,9,Batman Begins,2005,['Action' 'Crime'],79.0
+356,kmeans,42,10,Forrest Gump,1994,['Comedy' 'Drama' 'Romance' 'War'],76.0
+318,pcy,42,1,The Shawshank Redemption,1994,['Crime' 'Drama'],3434.0
+296,pcy,42,2,Pulp Fiction,1994,['Comedy' 'Crime' 'Drama' 'Thriller'],3155.0
+593,pcy,42,3,The Silence of the Lambs,1991,['Crime' 'Horror' 'Thriller'],3051.0
+2571,pcy,42,4,The Matrix,1999,['Action' 'Sci-Fi' 'Thriller'],2895.0
+356,pcy,42,5,Forrest Gump,1994,['Comedy' 'Drama' 'Romance' 'War'],2836.0
+527,pcy,42,6,Schindler's List,1993,['Drama' 'War'],2476.0
+589,pcy,42,7,Terminator 2: Judgment Day,1991,['Action' 'Sci-Fi'],2438.0
+110,pcy,42,8,Braveheart,1995,['Action' 'Drama' 'War'],2334.0
+50,pcy,42,9,The Usual Suspects,1995,['Crime' 'Mystery' 'Thriller'],2283.0
+2959,pcy,42,10,Fight Club,1999,['Action' 'Crime' 'Drama' 'Thriller'],2054.0
+318,mf,42,1,The Shawshank Redemption,1994,['Crime' 'Drama'],4.597745452566712
+3030,mf,42,2,Yojimbo,1961,['Action' 'Adventure'],4.548895726967575
+904,mf,42,3,Rear Window,1954,['Mystery' 'Thriller'],4.525650917003922
+905,mf,42,4,It Happened One Night,1934,['Comedy' 'Romance'],4.519585117023102
+5690,mf,42,5,Grave of the Fireflies,1988,['Animation' 'Drama' 'War'],4.519100606183026
+955,mf,42,6,Bringing Up Baby,1938,['Comedy' 'Romance'],4.497686074528111
+1248,mf,42,7,Touch of Evil,1958,['Crime' 'Film-Noir' 'Thriller'],4.488631363109824
+3307,mf,42,8,City Lights,1931,['Comedy' 'Drama' 'Romance'],4.477082171979902
+44555,mf,42,9,The Lives of Others,2006,['Drama' 'Romance' 'Thriller'],4.461127966679858
+7099,mf,42,10,Nausicaä of the Valley of the Wind,1984,['Adventure' 'Animation' 'Drama' 'Fantasy' 'Sci-Fi'],4.451779872633534
+318,hybrid,42,1,The Shawshank Redemption,1994,['Crime' 'Drama'],0.06433184302036762
+2571,hybrid,42,2,The Matrix,1999,['Action' 'Sci-Fi' 'Thriller'],0.05173550716760157
+50,hybrid,42,3,The Usual Suspects,1995,['Crime' 'Mystery' 'Thriller'],0.05073672840998855
+296,hybrid,42,4,Pulp Fiction,1994,['Comedy' 'Crime' 'Drama' 'Thriller'],0.050712982744734
+2959,hybrid,42,5,Fight Club,1999,['Action' 'Crime' 'Drama' 'Thriller'],0.05012571656407273
+527,hybrid,42,6,Schindler's List,1993,['Drama' 'War'],0.04887041123239943
+58559,hybrid,42,7,The Dark Knight,2008,['Action' 'Crime' 'Drama'],0.04669968443197756
+79132,hybrid,42,8,Inception,2010,['Action' 'Crime' 'Drama' 'Mystery' 'Sci-Fi' 'Thriller'],0.045092257239568626
+593,hybrid,42,9,The Silence of the Lambs,1991,['Crime' 'Horror' 'Thriller'],0.04418685602896129
+904,hybrid,42,10,Rear Window,1954,['Mystery' 'Thriller'],0.04323515848745206
+318,popularity,44,1,The Shawshank Redemption,1994,['Crime' 'Drama'],19382.0
+858,popularity,44,2,The Godfather,1972,['Crime' 'Drama'],19381.0
+1221,popularity,44,3,The Godfather Part II,1974,['Crime' 'Drama'],19380.0
+50,popularity,44,4,The Usual Suspects,1995,['Crime' 'Mystery' 'Thriller'],19379.0
+904,popularity,44,5,Rear Window,1954,['Mystery' 'Thriller'],19378.0
+296,popularity,44,6,Pulp Fiction,1994,['Comedy' 'Crime' 'Drama' 'Thriller'],19377.0
+2959,popularity,44,7,Fight Club,1999,['Action' 'Crime' 'Drama' 'Thriller'],19376.0
+1252,popularity,44,8,Chinatown,1974,['Crime' 'Film-Noir' 'Mystery' 'Thriller'],19375.0
+527,popularity,44,9,Schindler's List,1993,['Drama' 'War'],19374.0
+1193,popularity,44,10,One Flew Over the Cuckoo's Nest,1975,['Drama'],19373.0
+318,kmeans,44,1,The Shawshank Redemption,1994,['Crime' 'Drama'],55.0
+2571,kmeans,44,2,The Matrix,1999,['Action' 'Sci-Fi' 'Thriller'],52.0
+8368,kmeans,44,3,Harry Potter and the Prisoner of Azkaban,2004,['Adventure' 'Fantasy'],45.0
+79132,kmeans,44,4,Inception,2010,['Action' 'Crime' 'Drama' 'Mystery' 'Sci-Fi' 'Thriller'],44.0
+1,kmeans,44,5,Toy Story,1995,['Adventure' 'Animation' 'Children' 'Comedy' 'Fantasy'],42.0
+260,kmeans,44,6,Star Wars: Episode IV - A New Hope,1977,['Action' 'Adventure' 'Sci-Fi'],42.0
+356,kmeans,44,7,Forrest Gump,1994,['Comedy' 'Drama' 'Romance' 'War'],38.0
+2959,kmeans,44,8,Fight Club,1999,['Action' 'Crime' 'Drama' 'Thriller'],38.0
+40815,kmeans,44,9,Harry Potter and the Goblet of Fire,2005,['Adventure' 'Fantasy' 'Thriller'],36.0
+60069,kmeans,44,10,WALL·E,2008,['Adventure' 'Animation' 'Children' 'Romance' 'Sci-Fi'],35.0
+2571,pcy,44,1,The Matrix,1999,['Action' 'Sci-Fi' 'Thriller'],4636.0
+318,pcy,44,2,The Shawshank Redemption,1994,['Crime' 'Drama'],3870.0
+2959,pcy,44,3,Fight Club,1999,['Action' 'Crime' 'Drama' 'Thriller'],3720.0
+356,pcy,44,4,Forrest Gump,1994,['Comedy' 'Drama' 'Romance' 'War'],3361.0
+296,pcy,44,5,Pulp Fiction,1994,['Comedy' 'Crime' 'Drama' 'Thriller'],3329.0
+58559,pcy,44,6,The Dark Knight,2008,['Action' 'Crime' 'Drama'],3121.0
+260,pcy,44,7,Star Wars: Episode IV - A New Hope,1977,['Action' 'Adventure' 'Sci-Fi'],2996.0
+1196,pcy,44,8,Star Wars: Episode V - The Empire Strikes Back,1980,['Action' 'Adventure' 'Sci-Fi'],2921.0
+79132,pcy,44,9,Inception,2010,['Action' 'Crime' 'Drama' 'Mystery' 'Sci-Fi' 'Thriller'],2834.0
+593,pcy,44,10,The Silence of the Lambs,1991,['Crime' 'Horror' 'Thriller'],2728.0
+318,mf,44,1,The Shawshank Redemption,1994,['Crime' 'Drama'],4.6861632363778885
+955,mf,44,2,Bringing Up Baby,1938,['Comedy' 'Romance'],4.616721464639758
+904,mf,44,3,Rear Window,1954,['Mystery' 'Thriller'],4.606979364759184
+858,mf,44,4,The Godfather,1972,['Crime' 'Drama'],4.5885940417934545
+905,mf,44,5,It Happened One Night,1934,['Comedy' 'Romance'],4.584104768125758
+5690,mf,44,6,Grave of the Fireflies,1988,['Animation' 'Drama' 'War'],4.576593443206644
+3030,mf,44,7,Yojimbo,1961,['Action' 'Adventure'],4.57555977923663
+1221,mf,44,8,The Godfather Part II,1974,['Crime' 'Drama'],4.5613252504563935
+7013,mf,44,9,The Night of the Hunter,1955,['Drama' 'Film-Noir' 'Thriller'],4.558424892266561
+1178,mf,44,10,Paths of Glory,1957,['Drama' 'War'],4.5398005967350485
+318,hybrid,44,1,The Shawshank Redemption,1994,['Crime' 'Drama'],0.06530936012691697
+858,hybrid,44,2,The Godfather,1972,['Crime' 'Drama'],0.057798341407396495
+2571,hybrid,44,3,The Matrix,1999,['Action' 'Sci-Fi' 'Thriller'],0.05283497488101534
+2959,hybrid,44,4,Fight Club,1999,['Action' 'Crime' 'Drama' 'Thriller'],0.05230699244872078
+296,hybrid,44,5,Pulp Fiction,1994,['Comedy' 'Crime' 'Drama' 'Thriller'],0.05107407882637241
+50,hybrid,44,6,The Usual Suspects,1995,['Crime' 'Mystery' 'Thriller'],0.04922224565705971
+79132,hybrid,44,7,Inception,2010,['Action' 'Crime' 'Drama' 'Mystery' 'Sci-Fi' 'Thriller'],0.04906906448461163
+58559,hybrid,44,8,The Dark Knight,2008,['Action' 'Crime' 'Drama'],0.04844406001882778
+1221,hybrid,44,9,The Godfather Part II,1974,['Crime' 'Drama'],0.047232134863077646
+527,hybrid,44,10,Schindler's List,1993,['Drama' 'War'],0.047152571084806194
+858,popularity,108,1,The Godfather,1972,['Crime' 'Drama'],19381.0
+1221,popularity,108,2,The Godfather Part II,1974,['Crime' 'Drama'],19380.0
+50,popularity,108,3,The Usual Suspects,1995,['Crime' 'Mystery' 'Thriller'],19379.0
+904,popularity,108,4,Rear Window,1954,['Mystery' 'Thriller'],19378.0
+296,popularity,108,5,Pulp Fiction,1994,['Comedy' 'Crime' 'Drama' 'Thriller'],19377.0
+2959,popularity,108,6,Fight Club,1999,['Action' 'Crime' 'Drama' 'Thriller'],19376.0
+1252,popularity,108,7,Chinatown,1974,['Crime' 'Film-Noir' 'Mystery' 'Thriller'],19375.0
+527,popularity,108,8,Schindler's List,1993,['Drama' 'War'],19374.0
+1193,popularity,108,9,One Flew Over the Cuckoo's Nest,1975,['Drama'],19373.0
+1203,popularity,108,10,12 Angry Men,1957,['Drama'],19372.0
+2858,kmeans,108,1,American Beauty,1999,['Drama' 'Romance'],79.0
+296,kmeans,108,2,Pulp Fiction,1994,['Comedy' 'Crime' 'Drama' 'Thriller'],72.0
+527,kmeans,108,3,Schindler's List,1993,['Drama' 'War'],67.0
+608,kmeans,108,4,Fargo,1996,['Comedy' 'Crime' 'Drama' 'Thriller'],61.0
+2396,kmeans,108,5,Shakespeare in Love,1998,['Comedy' 'Drama' 'Romance'],61.0
+1704,kmeans,108,6,Good Will Hunting,1997,['Drama' 'Romance'],59.0
+858,kmeans,108,7,The Godfather,1972,['Crime' 'Drama'],57.0
+1197,kmeans,108,8,The Princess Bride,1987,['Action' 'Adventure' 'Comedy' 'Fantasy' 'Romance'],55.0
+1270,kmeans,108,9,Back to the Future,1985,['Adventure' 'Comedy' 'Sci-Fi'],54.0
+1,kmeans,108,10,Toy Story,1995,['Adventure' 'Animation' 'Children' 'Comedy' 'Fantasy'],52.0
+296,pcy,108,1,Pulp Fiction,1994,['Comedy' 'Crime' 'Drama' 'Thriller'],2584.0
+2571,pcy,108,2,The Matrix,1999,['Action' 'Sci-Fi' 'Thriller'],2580.0
+593,pcy,108,3,The Silence of the Lambs,1991,['Crime' 'Horror' 'Thriller'],2541.0
+260,pcy,108,4,Star Wars: Episode IV - A New Hope,1977,['Action' 'Adventure' 'Sci-Fi'],2344.0
+527,pcy,108,5,Schindler's List,1993,['Drama' 'War'],2180.0
+1198,pcy,108,6,Raiders of the Lost Ark,1981,['Action' 'Adventure'],2056.0
+110,pcy,108,7,Braveheart,1995,['Action' 'Drama' 'War'],1946.0
+2959,pcy,108,8,Fight Club,1999,['Action' 'Crime' 'Drama' 'Thriller'],1885.0
+1210,pcy,108,9,Star Wars: Episode VI - Return of the Jedi,1983,['Action' 'Adventure' 'Sci-Fi'],1859.0
+858,pcy,108,10,The Godfather,1972,['Crime' 'Drama'],1846.0
+3677,mf,108,1,Baraka,1992,['Documentary'],4.575912405304609
+904,mf,108,2,Rear Window,1954,['Mystery' 'Thriller'],4.571946068810459
+3030,mf,108,3,Yojimbo,1961,['Action' 'Adventure'],4.563361343668259
+955,mf,108,4,Bringing Up Baby,1938,['Comedy' 'Romance'],4.552225626124989
+858,mf,108,5,The Godfather,1972,['Crime' 'Drama'],4.538242066364396
+1209,mf,108,6,Once Upon a Time in the West,1968,['Action' 'Drama' 'Western'],4.5380178722497675
+1221,mf,108,7,The Godfather Part II,1974,['Crime' 'Drama'],4.529426288017967
+905,mf,108,8,It Happened One Night,1934,['Comedy' 'Romance'],4.512803647923494
+908,mf,108,9,North by Northwest,1959,['Action' 'Adventure' 'Mystery' 'Romance' 'Thriller'],4.504456230747348
+1252,mf,108,10,Chinatown,1974,['Crime' 'Film-Noir' 'Mystery' 'Thriller'],4.495475328213188
+858,hybrid,108,1,The Godfather,1972,['Crime' 'Drama'],0.060989145427608846
+50,hybrid,108,2,The Usual Suspects,1995,['Crime' 'Mystery' 'Thriller'],0.0563877089698686
+296,hybrid,108,3,Pulp Fiction,1994,['Comedy' 'Crime' 'Drama' 'Thriller'],0.055719590265630725
+527,hybrid,108,4,Schindler's List,1993,['Drama' 'War'],0.052499461322990736
+1221,hybrid,108,5,The Godfather Part II,1974,['Crime' 'Drama'],0.051539355225168795
+2959,hybrid,108,6,Fight Club,1999,['Action' 'Crime' 'Drama' 'Thriller'],0.04956015758938202
+2324,hybrid,108,7,Life Is Beautiful,1997,['Comedy' 'Drama' 'Romance' 'War'],0.04775293794281136
+1193,hybrid,108,8,One Flew Over the Cuckoo's Nest,1975,['Drama'],0.04728869225683451
+593,hybrid,108,9,The Silence of the Lambs,1991,['Crime' 'Horror' 'Thriller'],0.047277253263168756
+2858,hybrid,108,10,American Beauty,1999,['Drama' 'Romance'],0.046075397761886204
+858,popularity,124,1,The Godfather,1972,['Crime' 'Drama'],19381.0
+50,popularity,124,2,The Usual Suspects,1995,['Crime' 'Mystery' 'Thriller'],19379.0
+904,popularity,124,3,Rear Window,1954,['Mystery' 'Thriller'],19378.0
+296,popularity,124,4,Pulp Fiction,1994,['Comedy' 'Crime' 'Drama' 'Thriller'],19377.0
+2959,popularity,124,5,Fight Club,1999,['Action' 'Crime' 'Drama' 'Thriller'],19376.0
+1252,popularity,124,6,Chinatown,1974,['Crime' 'Film-Noir' 'Mystery' 'Thriller'],19375.0
+1193,popularity,124,7,One Flew Over the Cuckoo's Nest,1975,['Drama'],19373.0
+1203,popularity,124,8,12 Angry Men,1957,['Drama'],19372.0
+58559,popularity,124,9,The Dark Knight,2008,['Action' 'Crime' 'Drama'],19371.0
+2324,popularity,124,10,Life Is Beautiful,1997,['Comedy' 'Drama' 'Romance' 'War'],19370.0
+597,kmeans,124,1,Pretty Woman,1990,['Comedy' 'Romance'],37.0
+357,kmeans,124,2,Four Weddings and a Funeral,1994,['Comedy' 'Romance'],34.0
+539,kmeans,124,3,Sleepless in Seattle,1993,['Comedy' 'Drama' 'Romance'],34.0
+7,kmeans,124,4,Sabrina,1995,['Comedy' 'Romance'],26.0
+1721,kmeans,124,5,Titanic,1997,['Drama' 'Romance'],26.0
+11,kmeans,124,6,The American President,1995,['Comedy' 'Drama' 'Romance'],25.0
+838,kmeans,124,7,Emma,1996,['Comedy' 'Drama' 'Romance'],25.0
+497,kmeans,124,8,Much Ado About Nothing,1993,['Comedy' 'Romance'],24.0
+2671,kmeans,124,9,Notting Hill,1999,['Comedy' 'Romance'],24.0
+1,kmeans,124,10,Toy Story,1995,['Adventure' 'Animation' 'Children' 'Comedy' 'Fantasy'],21.0
+2571,pcy,124,1,The Matrix,1999,['Action' 'Sci-Fi' 'Thriller'],5930.0
+296,pcy,124,2,Pulp Fiction,1994,['Comedy' 'Crime' 'Drama' 'Thriller'],5801.0
+260,pcy,124,3,Star Wars: Episode IV - A New Hope,1977,['Action' 'Adventure' 'Sci-Fi'],5222.0
+1196,pcy,124,4,Star Wars: Episode V - The Empire Strikes Back,1980,['Action' 'Adventure' 'Sci-Fi'],4827.0
+858,pcy,124,5,The Godfather,1972,['Crime' 'Drama'],4563.0
+2959,pcy,124,6,Fight Club,1999,['Action' 'Crime' 'Drama' 'Thriller'],4391.0
+50,pcy,124,7,The Usual Suspects,1995,['Crime' 'Mystery' 'Thriller'],4162.0
+2858,pcy,124,8,American Beauty,1999,['Drama' 'Romance'],3678.0
+1,pcy,124,9,Toy Story,1995,['Adventure' 'Animation' 'Children' 'Comedy' 'Fantasy'],3537.0
+58559,pcy,124,10,The Dark Knight,2008,['Action' 'Crime' 'Drama'],3497.0
+955,mf,124,1,Bringing Up Baby,1938,['Comedy' 'Romance'],4.583239824414374
+3030,mf,124,2,Yojimbo,1961,['Action' 'Adventure'],4.571140043322471
+904,mf,124,3,Rear Window,1954,['Mystery' 'Thriller'],4.564051136587565
+905,mf,124,4,It Happened One Night,1934,['Comedy' 'Romance'],4.551187535026556
+858,mf,124,5,The Godfather,1972,['Crime' 'Drama'],4.540509915398329
+922,mf,124,6,Sunset Boulevard,1950,['Drama' 'Film-Noir' 'Romance'],4.505875611146845
+1252,mf,124,7,Chinatown,1974,['Crime' 'Film-Noir' 'Mystery' 'Thriller'],4.505003847754805
+750,mf,124,8,Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb,1964,['Comedy' 'War'],4.5008772970022
+1203,mf,124,9,12 Angry Men,1957,['Drama'],4.499604295797064
+1212,mf,124,10,The Third Man,1949,['Film-Noir' 'Mystery' 'Thriller'],4.489554082676589
+858,hybrid,124,1,The Godfather,1972,['Crime' 'Drama'],0.05768898918165528
+296,hybrid,124,2,Pulp Fiction,1994,['Comedy' 'Crime' 'Drama' 'Thriller'],0.05353084699262573
+50,hybrid,124,3,The Usual Suspects,1995,['Crime' 'Mystery' 'Thriller'],0.05108367190053262
+2858,hybrid,124,4,American Beauty,1999,['Drama' 'Romance'],0.047742491584004135
+904,hybrid,124,5,Rear Window,1954,['Mystery' 'Thriller'],0.04593184593184593
+2571,hybrid,124,6,The Matrix,1999,['Action' 'Sci-Fi' 'Thriller'],0.04510236281074425
+2959,hybrid,124,7,Fight Club,1999,['Action' 'Crime' 'Drama' 'Thriller'],0.04378174457121826
+2324,hybrid,124,8,Life Is Beautiful,1997,['Comedy' 'Drama' 'Romance' 'War'],0.04247081885413882
+1193,hybrid,124,9,One Flew Over the Cuckoo's Nest,1975,['Drama'],0.04169506716297196
+260,hybrid,124,10,Star Wars: Episode IV - A New Hope,1977,['Action' 'Adventure' 'Sci-Fi'],0.041674509065813416
