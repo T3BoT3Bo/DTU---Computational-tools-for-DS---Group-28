@@ -38,7 +38,7 @@ With `RUN_DATA_PREPARATION = False` (default) the data-preparation cells are ski
 
 | Source | Version / download date | Licence |
 |---|---|---|
-| MovieLens ml-32m | released Oct 2023 (ratings 1995–Oct 2023) | research use only |
+| [MovieLens ml-32m](https://grouplens.org/datasets/movielens/32m/) | generated Oct 2023, released May 2024 (ratings 1995–Oct 2023) | research use only |
 | IMDb non-commercial datasets | downloaded **2026-10-12** (updated daily, so later downloads give slightly different counts) | non-commercial use only |
 
 F. Maxwell Harper and Joseph A. Konstan. 2015. *The MovieLens Datasets: History and Context.* ACM TiiS 5(4): 19:1–19:19.
