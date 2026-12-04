@@ -30,9 +30,8 @@ With `RUN_DATA_PREPARATION = False` (default) the data-preparation cells are ski
 1. Download MovieLens ml-32m (folder `ml-32m/`, with `checksums.txt` to verify the files) and the IMDb files
    `title.basics`, `title.ratings`, `title.crew`, `name.basics`, `title.principals` (`.tsv.gz`, decompress to `.tsv`).
    All files are also compressed and uploaded on this Google Drive link (https://drive.google.com/file/d/1Rq9snvwRTviRQIPzgYMHTmBMkshRy9W8/view?usp=sharing).
-2. Put them in one folder and set `DATA_DIR` in the first code cell of the notebook to that folder.
-3. Set `RUN_DATA_PREPARATION = True` and run all cells (this overwrites `data/processed/`).
-
+2. Put them in the folder named "data".
+3. IF there's no files to be processed, the program will run some previously prepared data in order to run.
 
 ## Data sources
 
